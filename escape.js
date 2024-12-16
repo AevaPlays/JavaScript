@@ -1,1 +1,2 @@
-console.log('e/s”c\'a\\`p\\e');
+const stringWithEscapes = "e/s\"c’a\\`p\\e";
+console.log(stringWithEscapes);
