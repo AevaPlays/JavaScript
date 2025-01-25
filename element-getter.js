@@ -11,12 +11,3 @@ const getElementByIndex = (input, index) => {
 
 const arr = [10, 20, 30, 40];
 const str = "hello";
-
-console.log(getFirstElement(arr));
-console.log(getLastElement(arr));
-console.log(getElementByIndex(arr, 2));
-
-console.log(getFirstElement(str));
-console.log(getLastElement(str));
-console.log(getElementByIndex(str, 1));
-console.log(getElementByIndex(str, 5));
