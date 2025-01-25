@@ -1,5 +1,5 @@
 const nestedObj = {   
-    array: [10, 20, 30],
+    arr: [10, 20, 30],
 
     obj: {
         someBool: true,
