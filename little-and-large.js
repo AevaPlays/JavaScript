@@ -1,2 +1,2 @@
-let large = Number.POSITIVE_INFINITY;
-let little = Number.NEGATIVE_INFINITY;
+let large = Number.MAX_VALUE;
+let little = Number.MIN_VALUE;
