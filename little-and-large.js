@@ -1,0 +1,2 @@
+let large = POSITIVE_INFINITY;
+let little = NEGATIVE_INFINITY;
