@@ -7,8 +7,3 @@ const getValueFromKey = (obj, key) => {
 const setValueForKey = (obj, keyValue) => {
   return { ...obj, ...keyValue };
 };
-
-const location = {
-  city: 'Tallinn',
-  country: 'Estonia',
-};
