@@ -16,7 +16,3 @@ const b = 3;
 const aPlusB = add(a, b);
 const aMinusB = subtract(a, b);
 const aTimesB = multiply(a, b);
-
-console.log(aPlusB);
-console.log(aMinusB);
-console.log(aTimesB);
