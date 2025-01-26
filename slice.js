@@ -1,18 +1,15 @@
-
 function sliceFunc(arr, start, end) {
+
+    if (typeof arr !== 'string' && !Array.isArray(arr)) {
+        return '';
+    }
 
     const startIndex = arr.indexOf(start);
     const endIndex = arr.lastIndexOf(end);
 
     if (startIndex === -1 || endIndex === -1 || startIndex > endIndex) {
-        return [];
+        return '';
     }
 
-    return arr.slice(startIndex, endIndex + 1);
+    return Array.isArray(arr) ? arr.slice(startIndex, endIndex + 1) : arr.slice(startIndex, endIndex + 1).split('');
 }
-
-const animals = ['ant', 'bison', 'camel', 'duck', 'elephant'];
-console.log(sliceFunc(animals, 'bison', 'duck')); // ['bison', 'camel', 'duck']
-
-const stringExample = 'abcdefg';
-console.log(sliceFunc(stringExample, 'b', 'f')); // ['b', 'c', 'd', 'e', 'f']
