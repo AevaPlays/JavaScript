@@ -1,5 +1,5 @@
 // Object literal representing a rectangle
-const rectObj = {
+export const rectObj = {
   width: 50,
   height: 30,
   area() {
@@ -9,6 +9,3 @@ const rectObj = {
     return 2 * (this.width + this.height);
   }
 };
-
-// Export the object
-module.exports = { rectObj };
