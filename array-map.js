@@ -10,7 +10,10 @@ function convert2DArrayToObjectArray(data) {
 // convertArrayOfObjectsToStrings: Converts an array of objects to an array of formatted strings.
 function convertArrayOfObjectsToStrings(objects) {
   return objects.map(obj => {
-    return `Name: ${obj.name}, Age: ${obj.age}, City: ${obj.city}`;
+    // Convert the object to a string by joining its key-value pairs
+    return Object.entries(obj)
+      .map(([key, value]) => `${key}: ${value}`)
+      .join(", ");
   });
 }
 
