@@ -10,9 +10,13 @@ function convert2DArrayToObjectArray(data) {
 // convertArrayOfObjectsToStrings: Converts an array of objects to an array of formatted strings.
 function convertArrayOfObjectsToStrings(objects) {
   return objects.map(obj => {
-    // Convert the object to a string by joining its key-value pairs
+    // Convert the object to a string by joining its key-value pairs with capitalized keys
     return Object.entries(obj)
-      .map(([key, value]) => `${key}: ${value}`)
+      .map(([key, value]) => {
+        // Capitalize the first letter of each key
+        const capitalizedKey = key.charAt(0).toUpperCase() + key.slice(1);
+        return `${capitalizedKey}: ${value}`;
+      })
       .join(", ");
   });
 }
