@@ -11,7 +11,7 @@ class Triangle {
     return this.sideA + this.sideB + this.sideC;
   }
 
-  // Calculate the area of the triangle using Heron's formula
+  // Calculate the area using Heron's formula
   area() {
     const s = this.perimeter() / 2; // Semi-perimeter
     return Math.sqrt(s * (s - this.sideA) * (s - this.sideB) * (s - this.sideC));
