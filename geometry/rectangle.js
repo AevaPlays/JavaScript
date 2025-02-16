@@ -1,5 +1,5 @@
 // Rectangle Class
-class Rectangle {
+export class Rectangle {
   constructor(width, height) {
     this.width = width;
     this.height = height;
@@ -15,7 +15,4 @@ class Rectangle {
 }
 
 // Create an instance of Rectangle
-const rectangle = new Rectangle(5, 3);
-
-// Export the class and instance
-module.exports = { Rectangle, rectangle };
+export const rectangle = new Rectangle(5, 3);
