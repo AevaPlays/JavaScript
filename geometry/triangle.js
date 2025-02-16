@@ -1,5 +1,5 @@
 // Triangle class
-class Triangle {
+export class Triangle {
   constructor(sideA, sideB, sideC) {
     this.sideA = sideA;
     this.sideB = sideB;
@@ -19,7 +19,4 @@ class Triangle {
 }
 
 // Create an instance of Triangle
-const triangle = new Triangle(3, 4, 5);
-
-// Export the class and instance
-module.exports = { Triangle, triangle };
+export const triangle = new Triangle(3, 4, 5);
