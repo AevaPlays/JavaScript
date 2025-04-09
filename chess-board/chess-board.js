@@ -1,9 +1,6 @@
 function initializeChessboard() {
     const chessboard = document.querySelector('.chessboard');
 
-    // Clear any previous content in the chessboard
-    chessboard.innerHTML = '';
-
     // Create 64 squares
     for (let row = 1; row <= 8; row++) {
         for (let col = 1; col <= 8; col++) {
@@ -11,24 +8,24 @@ function initializeChessboard() {
             square.classList.add('square');
             square.id = `square-${row}-${col}`;
 
-            // Alternate colors for squares
+            // Alternate colors
             if ((row + col) % 2 === 0) {
-                square.style.backgroundColor = 'rgb(225, 225, 225)'; // White square
+                square.style.backgroundColor = '#fff'; // White square
             } else {
-                square.style.backgroundColor = 'rgb(0, 0, 0)'; // Black square
+                square.style.backgroundColor = '#000'; // Black square
             }
 
             // Add click event to toggle color
             square.addEventListener('click', () => {
-                if (square.style.backgroundColor === 'rgb(255, 0, 0)') {
+                if (square.style.backgroundColor === 'rgb(255, 225, 255)') {
                     // If square is red, reset it to its original color
                     if ((row + col) % 2 === 0) {
-                        square.style.backgroundColor = 'rgb(225, 225, 225)'; // White square
+                        square.style.backgroundColor = '#fff'; // White square
                     } else {
-                        square.style.backgroundColor = 'rgb(0, 0, 0)'; // Black square
+                        square.style.backgroundColor = '#000'; // Black square
                     }
                 } else {
-                    square.style.backgroundColor = 'rgb(255, 0, 0)'; // Red square
+                    square.style.backgroundColor = 'rgb(255, 0, 0)'; // Red color
                 }
             });
 
