@@ -10,7 +10,7 @@ function getElementById(ID_string){
     if (document.getElementById(ID_string) === null){
         return undefined;
     }
-    return document.getElementById(class_string);
+    return document.getElementById(ID_string);
 }
 
 function getElementsByAttribute(name_string, value_string){
