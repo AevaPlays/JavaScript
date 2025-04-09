@@ -4,6 +4,16 @@ const getValueFromKey = (obj, key) => {
 };
 
 //set a key-value pair and return a new object
-const setValueForKey = (obj, keyValue) => {
-  return { ...obj, ...keyValue };
+const addKeyValuePairs = (obj, keyValue) => {
+  
+  const deepcopy_obj = JSON.parse(JSON.stringify(obj));
+  const deepcopy_keyValue = JSON.parse(JSON.stringify(keyValue));
+  const deepcopy = {...deepcopy_obj, ...deepcopy_keyValue};
+
+  return deepcopy;
+  
 };
+
+// const addKeyValuePairs = (obj, keyValue) => {
+//   return {...JSON.parse(JSON.stringify(obj), ...JSON.parse(JSON.stringify(keyValue))};
+// };

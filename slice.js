@@ -11,7 +11,5 @@ function sliceFunc(arr, start, end) {
     return Array.isArray(arr) ? [] : '';
   }
 
-  return Array.isArray(arr)
-    ? arr.slice(startIndex, endIndex + 1)
-    : arr.slice(startIndex, endIndex + 1);
+  return arr.slice(startIndex, endIndex + 1);
 }

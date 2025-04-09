@@ -1,18 +1,25 @@
-function classifyDate(date) {
-    if (!(date instanceof Date) || isNaN(date)) {
-        throw new Error("Invalid Date");
+
+
+function classifyDate (paev){
+
+    const present = Date.now();
+    const past = Date.now() > paev;
+    const ancient = new Date(Date.now()).setFullYear(new Date(Date.now()).getFullYear() - 1);
+    const distant_future = new Date(Date.now()).setFullYear(new Date(Date.now()).getFullYear() + 1);
+
+    if (past){
+        if (ancient > paev){
+            return 'ancient';
+        }
+
+        return 'past';
+        
     }
-    
-    const now = new Date();
-    const oneYearAgo = new Date();
-    const oneYearFromNow = new Date();
-    
-    oneYearAgo.setFullYear(now.getFullYear() - 1);
-    oneYearFromNow.setFullYear(now.getFullYear() + 1);
-    
-    if (date <= now) {
-        return date <= oneYearAgo ? "ancient" : "past";
-    } else {
-        return date >= oneYearFromNow ? "distant future" : "future";
+
+    if (distant_future < paev){
+        return 'distant future'
     }
+
+    return 'future';
+    
 }

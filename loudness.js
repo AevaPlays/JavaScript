@@ -1,4 +1,4 @@
-function makeLouder(str){
+/*function makeLouder(str){
   let result = "";
   for (let i = 0; i < str.length; i++) {
     const charCode = str.charCodeAt(i);
@@ -24,4 +24,13 @@ function makeQuieter(str){
     }
   }
   return result;
+}
+*/
+
+function makeLouder(str){
+  return str.toUpperCase();
+}
+
+function makeQuieter(str){
+  return str.toLowerCase();
 }
