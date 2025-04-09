@@ -1,39 +1,37 @@
 function initializeChessboard() {
-    const chessboard = document.querySelector('.chessboard');  // The parent div where squares will be added
-    let isWhite = true;  // Start with a white square
+    const chessboard = document.querySelector('.chessboard');
 
-    // Create 8 rows of 8 squares (total of 64)
+    // Create 64 squares
     for (let row = 1; row <= 8; row++) {
-        const rowDiv = document.createElement('div');
-        rowDiv.classList.add('row');
-
-        // Create 8 squares in each row
         for (let col = 1; col <= 8; col++) {
             const square = document.createElement('div');
             square.classList.add('square');
-            square.id = `square-${row}-${col}`;  // Set the ID based on row and column (e.g., square-1-1)
+            square.id = `square-${row}-${col}`;
 
-            if (isWhite) {
-                square.classList.add('white');
+            // Alternate colors
+            if ((row + col) % 2 === 0) {
+                square.style.backgroundColor = '#fff'; // White square
             } else {
-                square.classList.add('black');
+                square.style.backgroundColor = '#000'; // Black square
             }
 
-            square.addEventListener('click', function () {
-                if (square.style.backgroundColor === 'red') {
-                    square.style.backgroundColor = '';
+            // Add click event to toggle color
+            square.addEventListener('click', () => {
+                if (square.style.backgroundColor === 'rgb(255, 0, 0)') {
+                    // If square is red, reset it to its original color
+                    if ((row + col) % 2 === 0) {
+                        square.style.backgroundColor = '#fff'; // White square
+                    } else {
+                        square.style.backgroundColor = '#000'; // Black square
+                    }
                 } else {
-                    square.style.backgroundColor = 'red';
+                    square.style.backgroundColor = 'rgb(255, 0, 0)'; // Red color
                 }
             });
 
-            rowDiv.appendChild(square);
-            isWhite = !isWhite;  // Alternate the color of the next square
+            chessboard.appendChild(square); // Append the square to the chessboard
         }
-
-        chessboard.appendChild(rowDiv);
-        isWhite = !isWhite;  // After each row, alternate the starting square color for the next row
     }
 }
 
-window.onload = initializeChessboard;
+document.addEventListener('DOMContentLoaded', initializeChessboard);
