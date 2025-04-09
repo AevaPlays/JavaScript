@@ -1,21 +1,21 @@
 function getElementsByTag(html_string){
-    return document.getElementsByTag(html_string);
+    return document.getElementsByTagName(html_string);
 }
 
 function getElementsByClassName(class_string){
-    return document.getElementById(class_string).className;
+    return document.getElementsByClassName(class_string).className;
 }
 
 function getElementById(ID_string){
-    if (document.getElementById(class_string).length === 0){
+    if (document.getElementById(class_string) === null){
         return undefined;
     }
     return document.getElementById(class_string);
 }
 
 function getElementsByAttribute(name_string, value_string){
-    if (value_string.length && !name_string.length === 0){
-        return document.querySelectorAll(name_string);
+    if (value_string){
+        return document.querySelectorAll(name_string, value_string);
     }
-    return document.querySelectorAll(name_string, value_string);
+    return document.querySelectorAll(name_string);
 }
