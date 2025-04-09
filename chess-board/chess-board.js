@@ -1,37 +1,45 @@
+// Function to initialize the chessboard and add event listeners
 function initializeChessboard() {
     const chessboard = document.querySelector('.chessboard');
 
-    // Create 64 squares
+    // Clear any previous content in the chessboard (in case the function is called multiple times)
+    chessboard.innerHTML = '';
+
+    // Create 64 squares dynamically
     for (let row = 1; row <= 8; row++) {
         for (let col = 1; col <= 8; col++) {
             const square = document.createElement('div');
             square.classList.add('square');
             square.id = `square-${row}-${col}`;
 
-            // Alternate colors
+            // Alternate colors for the chessboard pattern
             if ((row + col) % 2 === 0) {
-                square.style.backgroundColor = '#fff'; // White square
+                square.style.backgroundColor = 'rgb(225, 225, 225)'; // White square
             } else {
-                square.style.backgroundColor = '#000'; // Black square
+                square.style.backgroundColor = 'rgb(0, 0, 0)'; // Black square
             }
 
             // Add click event to toggle color
             square.addEventListener('click', () => {
-                if (square.style.backgroundColor === 'rgb(255, 225, 255)') {
-                    // If square is red, reset it to its original color
+                // Toggle between red and original color
+                if (square.style.backgroundColor === 'rgb(255, 0, 0)') {
+                    // If square is red, revert to original color (white or black)
                     if ((row + col) % 2 === 0) {
-                        square.style.backgroundColor = '#fff'; // White square
+                        square.style.backgroundColor = 'rgb(225, 225, 225)'; // White square
                     } else {
-                        square.style.backgroundColor = '#000'; // Black square
+                        square.style.backgroundColor = 'rgb(0, 0, 0)'; // Black square
                     }
                 } else {
+                    // Change the square color to red when clicked
                     square.style.backgroundColor = 'rgb(255, 0, 0)'; // Red color
                 }
             });
 
-            chessboard.appendChild(square); // Append the square to the chessboard
+            // Append the square to the chessboard
+            chessboard.appendChild(square);
         }
     }
 }
 
+// Initialize the chessboard once the DOM is fully loaded
 document.addEventListener('DOMContentLoaded', initializeChessboard);
