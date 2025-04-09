@@ -14,9 +14,9 @@ function initializeChessboard() {
 
             // Alternate colors for the chessboard pattern
             if ((row + col) % 2 === 0) {
-                square.style.backgroundColor = 'rgb(225, 225, 225)'; // White square
+                square.style.backgroundColor = 'rgb(255, 255, 255)'; // White square (pure white)
             } else {
-                square.style.backgroundColor = 'rgb(0, 0, 0)'; // Black square
+                square.style.backgroundColor = 'rgb(0, 0, 0)'; // Black square (pure black)
             }
 
             // Add click event to toggle color
@@ -25,9 +25,9 @@ function initializeChessboard() {
                 if (square.style.backgroundColor === 'rgb(255, 0, 0)') {
                     // If square is red, revert to original color (white or black)
                     if ((row + col) % 2 === 0) {
-                        square.style.backgroundColor = 'rgb(225, 225, 225)'; // White square
+                        square.style.backgroundColor = 'rgb(255, 255, 255)'; // White square (pure white)
                     } else {
-                        square.style.backgroundColor = 'rgb(0, 0, 0)'; // Black square
+                        square.style.backgroundColor = 'rgb(0, 0, 0)'; // Black square (pure black)
                     }
                 } else {
                     // Change the square color to red when clicked
