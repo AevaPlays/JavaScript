@@ -1,21 +1,38 @@
 body {
+    background: #898888;
+    font-family: Arial, sans-serif;
+    margin: 0;
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
-    margin: 0;
-    background-color: #f0f0f0;
 }
 
 .chessboard {
     display: grid;
-    grid-template-columns: repeat(8, 50px);
-    grid-template-rows: repeat(8, 50px);
+    grid-template-columns: repeat(8, 60px);  /* 8 columns */
+    grid-template-rows: repeat(8, 60px);     /* 8 rows */
     gap: 0;
+    border: 5px solid #333;
 }
 
 .square {
-    width: 50px;
-    height: 50px;
-    transition: background-color 0.3s ease;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.white {
+    background-color: white;
+}
+
+.black {
+    background-color: black;
+}
+
+.square:hover {
+    background-color: rgb(255, 255, 255);
 }
