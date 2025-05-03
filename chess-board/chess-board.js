@@ -20,7 +20,7 @@ function initializeChessboard() {
 
             // Add click event to toggle color
             square.addEventListener('click', () => {
-                if (square.style.backgroundColor === 'rgb(0, 0, 0)') {
+                if (square.style.backgroundColor === 'rgb(255, 0, 0)') {
                     // Revert to original
                     if ((row + col) % 2 === 0) {
                         square.style.backgroundColor = 'rgb(255, 255, 255)';
@@ -42,4 +42,4 @@ function initializeChessboard() {
 }
 
 // Initialize the chessboard once the DOM is fully loaded
-document.addEventListener('DOMContentLoaded', initializeChessboard);
+//document.addEventListener('DOMContentLoaded', initializeChessboard);
