@@ -1,4 +1,5 @@
 function initializeChessboard() {
+    let lastClicked
     const chessboard = document.createElement("div")
     chessboard.classList.add("chessboard")
   
@@ -9,21 +10,23 @@ function initializeChessboard() {
         square.id = `square-${row}-${col}`
   
         if ((row + col) % 2 === 0) {
-          square.style.backgroundColor = "rgb(255, 255, 255)"
+          square.className = "white"
         } else {
-          square.style.backgroundColor = "rgb(0, 0, 0)"
+          square.className = "black"
         }
   
         square.addEventListener("click", () => {
-          if (square.style.backgroundColor === "rgb(255, 0, 0)") {
-            if ((row + col) % 2 === 0) {
-              square.style.backgroundColor = "rgb(255, 255, 255)"
-            } else {
-              square.style.backgroundColor = "rgb(0, 0, 0)"
-            }
+          if (square.classList.contains("red")) {
+            square.classList.remove("red")
           } else {
-            square.style.backgroundColor = "rgb(255, 0, 0)"
+            square.classList.add("red")
           }
+  
+          if (lastClicked && lastClicked !== square) {
+            lastClicked.classList.remove("red")
+          }
+  
+          lastClicked = square
         })
   
         chessboard.appendChild(square)

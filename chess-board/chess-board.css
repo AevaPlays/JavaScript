@@ -33,6 +33,6 @@ body {
     background-color: black;
 }
 
-.square:hover {
+.red {
     background-color: red;
 }
