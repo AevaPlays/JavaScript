@@ -1,9 +1,8 @@
 // Function to initialize the chessboard and add event listeners
 function initializeChessboard() {
-    const chessboard = document.querySelector('.chessboard');
-
-    // Clear any previous content in the chessboard (in case the function is called multiple times)
-    chessboard.innerHTML = '';
+    // Create the chessboard container
+    const chessboard = document.createElement('div');
+    chessboard.classList.add('chessboard');
 
     // Create 64 squares dynamically
     for (let row = 1; row <= 8; row++) {
@@ -21,24 +20,25 @@ function initializeChessboard() {
 
             // Add click event to toggle color
             square.addEventListener('click', () => {
-                // Toggle between red and original color
-                if (square.style.backgroundColor === 'rgb(255, 0, 0)') {
-                    // If square is red, revert to original color (white or black)
+                if (square.style.backgroundColor === 'rgb(0, 0, 0)') {
+                    // Revert to original
                     if ((row + col) % 2 === 0) {
-                        square.style.backgroundColor = 'rgb(255, 255, 255)'; // White square
+                        square.style.backgroundColor = 'rgb(255, 255, 255)';
                     } else {
-                        square.style.backgroundColor = 'rgb(0, 0, 0)'; // Black square
+                        square.style.backgroundColor = 'rgb(0, 0, 0)';
                     }
                 } else {
-                    // Change the square color to red when clicked
-                    square.style.backgroundColor = 'rgb(255, 0, 0)'; // Red color
+                    square.style.backgroundColor = 'rgb(255, 0, 0)';
                 }
             });
 
-            // Append the square to the chessboard
+            // Append square to the chessboard
             chessboard.appendChild(square);
         }
     }
+
+    // Append the chessboard to the body
+    document.body.appendChild(chessboard);
 }
 
 // Initialize the chessboard once the DOM is fully loaded
