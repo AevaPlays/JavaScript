@@ -10,9 +10,9 @@ function initializeChessboard() {
         square.id = `square-${row}-${col}`
   
         if ((row + col) % 2 === 0) {
-          square.className = "white"
+          square.classList.add("white")
         } else {
-          square.className = "black"
+          square.classList.add("black")
         }
   
         square.addEventListener("click", () => {
