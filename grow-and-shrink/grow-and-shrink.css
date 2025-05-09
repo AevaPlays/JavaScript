@@ -1,0 +1,34 @@
+body {
+  font-family: monospace;
+  padding: 20px;
+  text-align: center;
+}
+
+.letter-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.letter {
+  padding: 10px;
+  border: 1px solid #ccc;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.letter.selected {
+  font-weight: bold;
+}
+
+.button-container button {
+  padding: 10px 15px;
+  margin: 0 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
