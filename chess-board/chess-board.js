@@ -37,5 +37,3 @@ function initializeChessboard() {
   }
   
   initializeChessboard()
-
-  //testing
