@@ -1,30 +1,34 @@
-// Select the main container
-const app = document.getElementById('app');
+const content = document.createElement('div');
+content.id = 'content';
 
-// Create the div container and paragraph
-const container = document.createElement('div');
 const paragraph = document.createElement('p');
 paragraph.textContent = 'code';
-container.appendChild(paragraph);
+content.appendChild(paragraph);
 
-// Create buttons with functionality
+const controls = document.createElement('div');
+controls.className = 'controls';
+
+// Define the buttons with their style logic
 const buttons = [
-    { label: 'B', id: 'bold', className: 'bold' },
-    { label: 'I', id: 'italic', className: 'italic' },
-    { label: 'U', id: 'underline', className: 'underline' },
-    { label: 'Highlight', id: 'highlight', toggleTarget: container, className: 'highlight' }
+    { id: 'bold', label: 'B', className: 'bold' },
+    { id: 'italic', label: 'I', className: 'italic' },
+    { id: 'underline', label: 'U', className: 'underline' },
+    { id: 'highlight', label: 'Highlight', className: 'highlight', target: 'div' }
 ];
 
-buttons.forEach(({ label, id, className, toggleTarget }) => {
+buttons.forEach(({ id, label, className, target }) => {
     const button = document.createElement('button');
     button.id = id;
     button.textContent = label;
+
     button.addEventListener('click', () => {
-        const target = toggleTarget || paragraph;
-        target.classList.toggle(className);
+        const el = target === 'div' ? content : paragraph;
+        el.classList.toggle(className);
     });
-    app.appendChild(button);
+
+    controls.appendChild(button);
 });
 
-// Append everything to the app
-app.appendChild(container);
+// Append content and controls to the body
+document.body.appendChild(content);
+document.body.appendChild(controls);
