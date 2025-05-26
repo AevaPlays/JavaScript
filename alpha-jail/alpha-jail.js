@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Create zones
   const outside = document.createElement('div');
   outside.className = 'zone outside';
 
@@ -12,41 +11,33 @@ document.addEventListener('DOMContentLoaded', () => {
   let pointerX = 0;
   let pointerY = 0;
   let currentChar = null;
-  let inJail = false;
-  const offset = 15; // Half of the 30x30 character size
+  const offset = 15; // Half of character size 30x30
 
-  // Track pointer movement
+  function isInsideJail(x) {
+    return x >= window.innerWidth / 2;
+  }
+
   document.addEventListener('mousemove', (e) => {
     pointerX = e.clientX;
     pointerY = e.clientY;
 
     if (currentChar && currentChar.classList.contains('follow')) {
+      // Move character centered on pointer
       currentChar.style.left = (pointerX - offset) + 'px';
       currentChar.style.top = (pointerY - offset) + 'px';
+
+      // Toggle trapped class based on pointer position
+      if (isInsideJail(pointerX)) {
+        currentChar.classList.add('trapped');
+        currentChar.style.backgroundColor = 'var(--orange)';
+      } else {
+        // If outside jail, and character is following, remove trapped
+        currentChar.classList.remove('trapped');
+        currentChar.style.backgroundColor = 'white';
+      }
     }
   });
 
-  // Entering the jail
-  inside.addEventListener('mouseenter', () => {
-    inJail = true;
-    if (currentChar && currentChar.classList.contains('follow')) {
-      currentChar.classList.add('trapped');
-      currentChar.style.backgroundColor = 'var(--orange)';
-    }
-  });
-
-  // Leaving the jail
-  inside.addEventListener('mouseleave', () => {
-    if (currentChar && currentChar.classList.contains('follow')) {
-      currentChar.classList.remove('follow');
-      currentChar.classList.add('trapped');
-      currentChar.style.backgroundColor = 'var(--orange)';
-      currentChar = null; // Detach from pointer control
-    }
-    inJail = false;
-  });
-
-  // Handle keyboard input
   document.addEventListener('keydown', (e) => {
     const key = e.key;
 
@@ -57,29 +48,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (/^[a-z]$/.test(key)) {
-      // Detach previous character
+      // Detach old character from follow
       if (currentChar) {
         currentChar.classList.remove('follow');
         currentChar = null;
       }
 
-      // Create new character
       const charDiv = document.createElement('div');
       charDiv.className = 'character follow';
       charDiv.textContent = key;
-      charDiv.style.backgroundColor = 'white';
       charDiv.style.position = 'absolute';
       charDiv.style.left = (pointerX - offset) + 'px';
       charDiv.style.top = (pointerY - offset) + 'px';
+      charDiv.style.backgroundColor = 'white';
 
-      // Append and track
       document.body.appendChild(charDiv);
       currentChar = charDiv;
 
-      // If already in jail, trap immediately
-      if (inJail) {
-        charDiv.classList.add('trapped');
-        charDiv.style.backgroundColor = 'var(--orange)';
+      // Immediately apply trapped if starting inside jail
+      if (isInsideJail(pointerX)) {
+        currentChar.classList.add('trapped');
+        currentChar.style.backgroundColor = 'var(--orange)';
       }
     }
   });
