@@ -35,16 +35,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Detect pointer leaving jail
-  inside.addEventListener('mouseleave', () => {
+    // Detect pointer leaving jail
+    inside.addEventListener('mouseleave', () => {
     if (currentChar && currentChar.classList.contains('follow')) {
-      currentChar.classList.remove('follow');
-      currentChar.classList.add('trapped');
-      currentChar.style.backgroundColor = 'var(--orange)';
+        currentChar.classList.remove('follow');
+        currentChar.classList.add('trapped');
+        currentChar.style.backgroundColor = 'var(--orange)';
+
+        // 🔧 Pin character to jail's left edge (minus offset)
+        currentChar.style.left = (window.innerWidth / 2 - offset) + 'px';
     }
+
     inJail = false;
     currentChar = null;
-  });
+    });
+
 
   // Handle key press
   document.addEventListener('keydown', (e) => {
