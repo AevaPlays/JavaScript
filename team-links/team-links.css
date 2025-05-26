@@ -1,0 +1,30 @@
+.team-links {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.team-links li {
+  padding: 10px;
+  margin-bottom: 5px;
+  border-radius: 5px;
+}
+
+.team-links li a {
+  text-decoration: none;
+  font-weight: normal;
+}
+
+.team-links li:hover a {
+  font-weight: bold;
+}
+
+.team-links li span {
+  margin-left: 10px;
+  cursor: pointer;
+  color: #555;
+}
+
+.team-links li span:hover {
+  text-decoration: underline;
+}
