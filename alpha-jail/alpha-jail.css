@@ -1,0 +1,47 @@
+:root {
+  --orange: orange;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: sans-serif;
+}
+
+.zone {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+}
+
+.outside {
+  left: 0;
+  background-color: #e0f7fa; /* light cyan for free world */
+}
+
+.inside {
+  right: 0;
+  background-color: #fce4ec; /* light pink for jail */
+}
+
+.character {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  border: 1px solid black;
+  border-radius: 4px;
+  pointer-events: none;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.follow {
+  z-index: 1000;
+}
+
+.trapped {
+  background-color: var(--orange);
+}
