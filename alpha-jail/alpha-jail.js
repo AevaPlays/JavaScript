@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
         currentChar.style.backgroundColor = 'var(--orange)';
 
         // 🔧 Pin character to jail's left edge (minus offset)
-        currentChar.style.left = (window.innerWidth / 2 - offset) + 'px';
+        currentChar.style.left = (window.innerWidth / 2) + 'px';
     }
 
     inJail = false;
