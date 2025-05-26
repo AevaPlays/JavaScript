@@ -74,7 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.appendChild(charDiv);
       currentChar = charDiv;
 
-      // If inside jail on spawn, trap immediately
       if (isInsideJail(pointerX)) {
         currentChar.classList.add('trapped');
         currentChar.style.backgroundColor = 'var(--orange)';
