@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let pointerX = 0;
   let pointerY = 0;
   let currentChar = null;
-  const offset = 15; // Half of character size 30x30
+  const offset = 15; // half character size
 
   function isInsideJail(x) {
     return x >= window.innerWidth / 2;
@@ -22,18 +22,26 @@ document.addEventListener('DOMContentLoaded', () => {
     pointerY = e.clientY;
 
     if (currentChar && currentChar.classList.contains('follow')) {
-      // Move character centered on pointer
+      // Update position
       currentChar.style.left = (pointerX - offset) + 'px';
       currentChar.style.top = (pointerY - offset) + 'px';
 
-      // Toggle trapped class based on pointer position
       if (isInsideJail(pointerX)) {
+        // Pointer inside jail — trap character
         currentChar.classList.add('trapped');
         currentChar.style.backgroundColor = 'var(--orange)';
       } else {
-        // If outside jail, and character is following, remove trapped
-        currentChar.classList.remove('trapped');
-        currentChar.style.backgroundColor = 'white';
+        // Pointer outside jail
+        if (currentChar.classList.contains('trapped')) {
+          // If trapped, release from follow immediately when pointer leaves jail
+          currentChar.classList.remove('follow');
+          currentChar.style.backgroundColor = 'var(--orange)';
+          currentChar = null;
+        } else {
+          // Not trapped and outside jail, normal white background
+          currentChar.style.backgroundColor = 'white';
+          currentChar.classList.remove('trapped');
+        }
       }
     }
   });
@@ -48,12 +56,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (/^[a-z]$/.test(key)) {
-      // Detach old character from follow
+      // Detach old character
       if (currentChar) {
         currentChar.classList.remove('follow');
         currentChar = null;
       }
 
+      // Create new character
       const charDiv = document.createElement('div');
       charDiv.className = 'character follow';
       charDiv.textContent = key;
@@ -65,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.appendChild(charDiv);
       currentChar = charDiv;
 
-      // Immediately apply trapped if starting inside jail
+      // If inside jail on spawn, trap immediately
       if (isInsideJail(pointerX)) {
         currentChar.classList.add('trapped');
         currentChar.style.backgroundColor = 'var(--orange)';
