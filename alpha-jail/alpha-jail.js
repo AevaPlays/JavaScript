@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let pointerY = 0;
   let currentChar = null;
   let inJail = false;
-  const offset = 12; // Half of the character size (24x24px)
+  const offset = 12.5; // Half of the character size (24x24px)
 
   // Track pointer
   document.addEventListener('mousemove', (e) => {
