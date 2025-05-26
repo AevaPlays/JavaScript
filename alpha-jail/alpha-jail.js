@@ -13,9 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let pointerY = 0;
   let currentChar = null;
   let inJail = false;
-  const offset = 15; // Half of the character size (30x30px)
+  const offset = 15; // Half of the 30x30 character size
 
-  // Track pointer
+  // Track pointer movement
   document.addEventListener('mousemove', (e) => {
     pointerX = e.clientX;
     pointerY = e.clientY;
@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Detect pointer entering jail
+  // Entering the jail
   inside.addEventListener('mouseenter', () => {
     inJail = true;
     if (currentChar && currentChar.classList.contains('follow')) {
@@ -35,18 +35,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Detect pointer leaving jail
+  // Leaving the jail
   inside.addEventListener('mouseleave', () => {
     if (currentChar && currentChar.classList.contains('follow')) {
       currentChar.classList.remove('follow');
       currentChar.classList.add('trapped');
       currentChar.style.backgroundColor = 'var(--orange)';
+      currentChar = null; // Detach from pointer control
     }
     inJail = false;
-    currentChar = null;
   });
 
-  // Handle key press
+  // Handle keyboard input
   document.addEventListener('keydown', (e) => {
     const key = e.key;
 
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (/^[a-z]$/.test(key)) {
-      // Detach previous
+      // Detach previous character
       if (currentChar) {
         currentChar.classList.remove('follow');
         currentChar = null;
@@ -72,10 +72,11 @@ document.addEventListener('DOMContentLoaded', () => {
       charDiv.style.left = (pointerX - offset) + 'px';
       charDiv.style.top = (pointerY - offset) + 'px';
 
+      // Append and track
       document.body.appendChild(charDiv);
       currentChar = charDiv;
 
-      // If pointer already in jail, apply trapped styling immediately
+      // If already in jail, trap immediately
       if (inJail) {
         charDiv.classList.add('trapped');
         charDiv.style.backgroundColor = 'var(--orange)';
