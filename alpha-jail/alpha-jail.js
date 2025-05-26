@@ -2,10 +2,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // Create zones
   const outside = document.createElement('div');
   outside.className = 'zone outside';
-  
+
   const inside = document.createElement('div');
   inside.className = 'zone inside';
-  
+
   document.body.appendChild(outside);
   document.body.appendChild(inside);
 
@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let pointerY = 0;
   let currentChar = null;
   let inJail = false;
+  const offset = 15; // Half of the character size (30x30px)
 
   // Track pointer
   document.addEventListener('mousemove', (e) => {
@@ -20,8 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
     pointerY = e.clientY;
 
     if (currentChar && currentChar.classList.contains('follow')) {
-      currentChar.style.left = pointerX + 'px';
-      currentChar.style.top = pointerY + 'px';
+      currentChar.style.left = (pointerX - offset) + 'px';
+      currentChar.style.top = (pointerY - offset) + 'px';
     }
   });
 
@@ -56,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (/^[a-z]$/.test(key)) {
-      // Detach current
+      // Detach previous
       if (currentChar) {
         currentChar.classList.remove('follow');
         currentChar = null;
@@ -68,13 +69,13 @@ document.addEventListener('DOMContentLoaded', () => {
       charDiv.textContent = key;
       charDiv.style.backgroundColor = 'white';
       charDiv.style.position = 'absolute';
-      charDiv.style.left = pointerX + 'px';
-      charDiv.style.top = pointerY + 'px';
+      charDiv.style.left = (pointerX - offset) + 'px';
+      charDiv.style.top = (pointerY - offset) + 'px';
 
       document.body.appendChild(charDiv);
       currentChar = charDiv;
 
-      // If pointer is already in jail, trap it immediately
+      // If pointer already in jail, apply trapped styling immediately
       if (inJail) {
         charDiv.classList.add('trapped');
         charDiv.style.backgroundColor = 'var(--orange)';
