@@ -10,9 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let pointerX = 0;
   let pointerY = 0;
-  let currentChar = null; // This will now always refer to the *last spawned* character
-  const offset = 15; // Half of the character's width/height (30px / 2) for centering
+  let currentChar = null;
+  const offset = 15; // half the size of character div (assuming 30x30)
 
+  // Helper to check if pointer is inside jail (right half of screen)
   function isInsideJail(x) {
     return x >= window.innerWidth / 2;
   }
@@ -21,45 +22,38 @@ document.addEventListener('DOMContentLoaded', () => {
     pointerX = e.clientX;
     pointerY = e.clientY;
 
-    // Only proceed if there's a character currently active (last spawned)
     if (currentChar) {
-      const isCurrentlyInsideJail = isInsideJail(pointerX);
+      const insideJail = isInsideJail(pointerX);
       const isFollowing = currentChar.classList.contains('follow');
       const isTrapped = currentChar.classList.contains('trapped');
 
-      if (isFollowing) { // Only update position if the character is actively following
-        if (isCurrentlyInsideJail) {
-          // Pointer is inside the jail zone, character continues to follow
+      if (isFollowing) {
+        if (insideJail) {
+          // Follow pointer inside jail
           currentChar.style.left = (pointerX - offset) + 'px';
           currentChar.style.top = (pointerY - offset) + 'px';
 
-          // If not already trapped, trap it
           if (!isTrapped) {
             currentChar.classList.add('trapped');
             currentChar.style.backgroundColor = 'var(--orange)';
           }
         } else {
-          // Pointer is outside the jail zone
+          // Pointer left jail, detach character
           if (isTrapped) {
-            // Character was trapped, and the pointer has now left the jail.
-            // It must detach permanently and stay fixed at the jail's left edge.
-            currentChar.classList.remove('follow'); // Remove the 'follow' class
-            // Clamp its horizontal position to the jail's left boundary.
+            currentChar.classList.remove('follow');
+            // Clamp character to jail edge so it can't leave jail visually
             currentChar.style.left = (window.innerWidth / 2 - offset) + 'px';
-            // The character remains orange and retains the 'trapped' class.
-            // currentChar remains the element, it's just no longer following.
+            // Keep top as is
+            currentChar.style.backgroundColor = 'var(--orange)';
           } else {
-            // Character was NOT trapped, and the pointer is outside the jail.
-            // It continues to follow normally in the free zone.
+            // Not trapped yet, follow pointer normally outside jail
             currentChar.style.left = (pointerX - offset) + 'px';
             currentChar.style.top = (pointerY - offset) + 'px';
-            currentChar.style.backgroundColor = 'white'; // Ensure background is white
-            currentChar.classList.remove('trapped'); // Ensure it's not trapped
+            currentChar.style.backgroundColor = 'white';
+            currentChar.classList.remove('trapped');
           }
         }
       }
-      // If the character is not following (i.e., it's detached), it should not move.
-      // This is implicitly handled by the 'if (isFollowing)' check.
     }
   });
 
@@ -67,33 +61,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const key = e.key;
 
     if (key === 'Escape') {
-      // Remove all characters from the DOM
-      document.querySelectorAll('.character').forEach(c => c.remove());
-      currentChar = null; // No character is currently active
+      // Remove all characters
+      document.querySelectorAll('.character').forEach(el => el.remove());
+      currentChar = null;
       return;
     }
 
     if (/^[a-z]$/.test(key)) {
-      // If there's an existing active character, detach it before creating a new one.
+      // Detach previous character if any
       if (currentChar) {
-        currentChar.classList.remove('follow'); // Old character loses its 'follow' class
-        // Its position remains fixed at its last location (either where it was in free world,
-        // or clamped at the jail edge if it was trapped and left).
+        currentChar.classList.remove('follow');
+        // Position remains fixed
       }
 
-      // Create a new character
+      // Create new character div
       const charDiv = document.createElement('div');
-      charDiv.className = 'character follow'; // New character starts following
+      charDiv.className = 'character follow';
       charDiv.textContent = key;
       charDiv.style.position = 'absolute';
       charDiv.style.left = (pointerX - offset) + 'px';
       charDiv.style.top = (pointerY - offset) + 'px';
-      charDiv.style.backgroundColor = 'white'; // Default background for new characters
+      charDiv.style.backgroundColor = 'white';
 
       document.body.appendChild(charDiv);
-      currentChar = charDiv; // Set the new character as the active one
+      currentChar = charDiv;
 
-      // If the new character is spawned inside the jail zone, immediately trap it.
       if (isInsideJail(pointerX)) {
         currentChar.classList.add('trapped');
         currentChar.style.backgroundColor = 'var(--orange)';
