@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let pointerX = 0;
   let pointerY = 0;
   let currentChar = null;
-  const offset = 15; // half character size
+  const offset = 15;
 
   function isInsideJail(x) {
     return x >= window.innerWidth / 2;
@@ -22,23 +22,25 @@ document.addEventListener('DOMContentLoaded', () => {
     pointerY = e.clientY;
 
     if (currentChar && currentChar.classList.contains('follow')) {
-      // Update position
-      currentChar.style.left = (pointerX - offset) + 'px';
-      currentChar.style.top = (pointerY - offset) + 'px';
+      const isCurrentlyInsideJail = isInsideJail(pointerX);
+      const wasTrapped = currentChar.classList.contains('trapped');
 
-      if (isInsideJail(pointerX)) {
-        // Pointer inside jail — trap character
-        currentChar.classList.add('trapped');
-        currentChar.style.backgroundColor = 'var(--orange)';
-      } else {
-        // Pointer outside jail
-        if (currentChar.classList.contains('trapped')) {
-          // If trapped, release from follow immediately when pointer leaves jail
-          currentChar.classList.remove('follow');
+      if (isCurrentlyInsideJail) {
+        currentChar.style.left = (pointerX - offset) + 'px';
+        currentChar.style.top = (pointerY - offset) + 'px';
+
+        if (!wasTrapped) {
+          currentChar.classList.add('trapped');
           currentChar.style.backgroundColor = 'var(--orange)';
+        }
+      } else {
+        if (wasTrapped) {
+          currentChar.classList.remove('follow');
+          currentChar.style.left = (window.innerWidth / 2 - offset) + 'px';
           currentChar = null;
         } else {
-          // Not trapped and outside jail, normal white background
+          currentChar.style.left = (pointerX - offset) + 'px';
+          currentChar.style.top = (pointerY - offset) + 'px';
           currentChar.style.backgroundColor = 'white';
           currentChar.classList.remove('trapped');
         }
@@ -56,13 +58,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (/^[a-z]$/.test(key)) {
-      // Detach old character
       if (currentChar) {
         currentChar.classList.remove('follow');
         currentChar = null;
       }
 
-      // Create new character
       const charDiv = document.createElement('div');
       charDiv.className = 'character follow';
       charDiv.textContent = key;
